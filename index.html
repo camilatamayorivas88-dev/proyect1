@@ -3,58 +3,146 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Conecta Empleo - Prototipo UX Interactivo</title>
+  <title>Conecta Empleo | Plataforma Integral de Empleabilidad</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Barra superior para cambiar entre las 3 interfaces del boceto -->
-  <div class="segment-switcher" role="tablist" aria-label="Selector de segmento de usuario">
-    <button class="segment-btn active" data-target="interfaz-1" role="tab" aria-selected="true">
-      Interfaz 1 – Estudiantes y recién egresados
-    </button>
-    <button class="segment-btn" data-target="interfaz-2" role="tab" aria-selected="false">
-      Interfaz 2 – Profesionales con experiencia
-    </button>
-    <button class="segment-btn" data-target="interfaz-3" role="tab" aria-selected="false">
-      Interfaz 3 – Cambio de sector
-    </button>
-  </div>
+  <!-- ENCABEZADO UNIFICADO COMPARTIDO EN TODA LA PLATAFORMA -->
+  <header class="global-navbar">
+    <div class="nav-container">
+      <button class="brand-btn" data-route="home" aria-label="Ir a la página principal">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+          <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+        </svg>
+        <span>Conecta Empleo</span>
+      </button>
 
-  <!-- Contenedor principal de la aplicación -->
-  <main class="app-shell">
+      <nav class="global-nav-links" aria-label="Navegación principal">
+        <button class="nav-link active" data-route="home">Inicio</button>
+        <button class="nav-link" data-route="estudiantes">Estudiantes y egresados</button>
+        <button class="nav-link" data-route="profesionales">Profesionales</button>
+        <button class="nav-link" data-route="reconversion">Cambio de sector</button>
+      </nav>
 
-    <!-- =========================================================
-         INTERFAZ 1: ESTUDIANTES Y RECIÉN EGRESADOS
-    ========================================================== -->
-    <section id="interfaz-1" class="interface-view active">
-      <header class="navbar">
-        <div class="brand">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="2" y="7" width="20" height="14" rx="2"></rect>
-            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
-          </svg>
-          <span>Conecta Empleo</span>
-        </div>
-        <nav class="nav-links">
-          <button class="nav-item selectable-btn active">Inicio</button>
-          <button class="nav-item selectable-btn">Empleos</button>
-          <button class="nav-item selectable-btn">Capacitación</button>
-          <button class="nav-item selectable-btn">Mi perfil</button>
-        </nav>
-        <button class="profile-btn selectable-btn" aria-label="Perfil de usuario">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <div class="nav-actions">
+        <button id="open-profile-btn" class="profile-pill-btn" aria-label="Abrir Mi Perfil">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="8" r="4"></circle>
             <path d="M4 20c1.8-4 14.2-4 16 0"></path>
           </svg>
+          <span id="nav-user-name">Mi perfil</span>
+          <span id="nav-badge-count" class="mini-badge">2</span>
         </button>
-      </header>
+      </div>
+    </div>
+  </header>
 
-      <!-- Hero Banner -->
+  <main class="platform-wrapper">
+
+    <!-- =========================================================
+         VISTA 0: PORTADA PRINCIPAL (SELECCIÓN DE SEGMENTO)
+    ========================================================== -->
+    <section id="view-home" class="page-view active">
+      <div class="hero-banner home-hero">
+        <div class="hero-text">
+          <span class="badge-turquoise">Plataforma Inteligente de Empleabilidad</span>
+          <h1>Conectamos tu talento con la oportunidad ideal</h1>
+          <p>Selecciona tu perfil profesional para acceder a herramientas, vacantes y rutas de crecimiento diseñadas a tu medida.</p>
+        </div>
+        <div class="hero-illustration" aria-hidden="true">
+          <svg viewBox="0 0 140 100" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="18" y="22" width="104" height="62" rx="8" fill="#FFFFFF"></rect>
+            <circle cx="48" cy="48" r="10" fill="#CCFBF1"></circle>
+            <path d="M34 70c2-8 26-8 28 0"></path>
+            <line x1="72" y1="42" x2="108" y2="42"></line>
+            <line x1="72" y1="54" x2="102" y2="54"></line>
+            <line x1="72" y1="66" x2="94" y2="66"></line>
+          </svg>
+        </div>
+      </div>
+
+      <div class="home-section-header">
+        <h2>Elige tu ruta profesional</h2>
+        <p>Explora cada entorno especializado o cambia entre segmentos desde la barra superior en cualquier momento.</p>
+      </div>
+
+      <div class="segments-grid">
+        <!-- Tarjeta Segmento 1 -->
+        <article class="segment-card">
+          <div class="segment-card-top">
+            <span class="segment-tag">Ruta 01</span>
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </div>
+          </div>
+          <h3>Estudiantes y recién egresados</h3>
+          <p>Encuentra tus primeras prácticas preprofesionales o empleos junior con filtros ágiles y cursos de refuerzo.</p>
+          <ul class="check-list">
+            <li>✓ Buscador de prácticas y puestos junior</li>
+            <li>✓ Recomendaciones IA para primer empleo</li>
+            <li>✓ Catálogo de capacitación inicial</li>
+          </ul>
+          <button class="btn-primary full-width" data-route="estudiantes">Explorar oportunidades →</button>
+        </article>
+
+        <!-- Tarjeta Segmento 2 -->
+        <article class="segment-card">
+          <div class="segment-card-top">
+            <span class="segment-tag">Ruta 02</span>
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3v18M3 7h18M6 7l-3 7h6l-3-7zm12 0l-3 7h6l-3-7z"></path>
+              </svg>
+            </div>
+          </div>
+          <h3>Profesionales con experiencia</h3>
+          <p>Impulsa tu crecimiento hacia roles senior y de liderazgo comparando propuestas salariales y beneficios.</p>
+          <ul class="check-list">
+            <li>✓ Comparador interactivo de ofertas</li>
+            <li>✓ Seguimiento en vivo de postulaciones</li>
+            <li>✓ Alertas personalizadas y Asistente IA</li>
+          </ul>
+          <button class="btn-primary full-width" data-route="profesionales">Impulsar mi carrera →</button>
+        </article>
+
+        <!-- Tarjeta Segmento 3 -->
+        <article class="segment-card">
+          <div class="segment-card-top">
+            <span class="segment-tag">Ruta 03</span>
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"></circle>
+                <circle cx="12" cy="12" r="5"></circle>
+                <circle cx="12" cy="12" r="1"></circle>
+              </svg>
+            </div>
+          </div>
+          <h3>Personas que desean cambiar de sector</h3>
+          <p>Identifica tus habilidades transferibles, descubre sectores compatibles y sigue un plan guiado de reconversión.</p>
+          <ul class="check-list">
+            <li>✓ Diagnóstico interactivo de habilidades</li>
+            <li>✓ Sectores recomendados por afinidad IA</li>
+            <li>✓ Plan paso a paso de 12 semanas</li>
+          </ul>
+          <button class="btn-primary full-width" data-route="reconversion">Iniciar reconversión →</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VISTA 1: SEGMENTO ESTUDIANTES Y RECIÉN EGRESADOS
+    ========================================================== -->
+    <section id="view-estudiantes" class="page-view">
       <div class="hero-banner">
         <div class="hero-text">
+          <span class="badge-turquoise">Segmento · Estudiantes y recién egresados</span>
           <h1>¡Encuentra tu primera oportunidad laboral!</h1>
-          <p>Prácticas preprofesionales y empleos junior diseñados para impulsar tu inicio.</p>
+          <p>Filtra vacantes de prácticas o nivel junior, guarda tus favoritas y postula en un clic.</p>
         </div>
         <div class="hero-illustration" aria-hidden="true">
           <svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -66,21 +154,21 @@
         </div>
       </div>
 
-      <!-- Buscador -->
-      <div class="search-bar">
+      <!-- Buscador funcional -->
+      <form id="student-search-form" class="search-bar">
         <div class="search-input-wrap">
           <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <input type="text" id="job-search-input" placeholder="Buscar prácticas o empleos junior..." />
+          <input type="text" id="job-search-input" placeholder="Buscar prácticas o empleos junior (ej. Web, Datos, UX)..." />
+          <button type="button" id="clear-search-btn" class="clear-input-btn hidden" aria-label="Limpiar búsqueda">✕</button>
         </div>
-        <button id="job-search-btn" class="btn-primary selectable-btn">Buscar</button>
-      </div>
+        <button type="submit" class="btn-primary">Buscar</button>
+      </form>
 
-      <!-- Grid principal de 3 columnas -->
       <div class="grid-interfaz-1">
-        <!-- Columna Izquierda: Filtros -->
+        <!-- Columna Izquierda: Filtros funcionales -->
         <aside class="card filters-card">
           <div class="card-header-turquoise">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -106,124 +194,67 @@
               <span>Presencial</span>
             </label>
           </div>
+          <button type="button" id="reset-filters-btn" class="btn-outline full-width btn-sm">Limpiar filtros</button>
         </aside>
 
-        <!-- Columna Central: Oportunidades para ti -->
+        <!-- Columna Central: Oportunidades dinámicas -->
         <section class="opportunities-col">
-          <h2 class="section-title">
-            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="2" y="7" width="20" height="14" rx="2"></rect>
-              <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
-            </svg>
-            Oportunidades para ti
-          </h2>
-
-          <div id="jobs-container" class="jobs-list">
-            <article class="job-card" data-tags="practicas remoto" data-title="practicante de desarrollo web techsoft">
-              <div class="job-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="4" y="2" width="16" height="20" rx="2"></rect>
-                  <line x1="9" y1="6" x2="9" y2="6.01"></line>
-                  <line x1="15" y1="6" x2="15" y2="6.01"></line>
-                  <line x1="9" y1="10" x2="9" y2="10.01"></line>
-                  <line x1="15" y1="10" x2="15" y2="10.01"></line>
-                </svg>
-              </div>
-              <div class="job-info">
-                <h3>Practicante de Desarrollo Web</h3>
-                <p class="company">TechSoft · <span class="tag">Prácticas</span> <span class="tag">Remoto</span></p>
-              </div>
-              <div class="job-actions">
-                <button class="bookmark-btn selectable-btn" aria-label="Guardar empleo" title="Guardar">
-                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
-                  </svg>
-                </button>
-                <button class="btn-outline apply-btn selectable-btn" data-role="Practicante de Desarrollo Web">Postular</button>
-              </div>
-            </article>
-
-            <article class="job-card" data-tags="junior presencial" data-title="analista junior ti datacorp">
-              <div class="job-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="4" y="2" width="16" height="20" rx="2"></rect>
-                  <line x1="9" y1="6" x2="9" y2="6.01"></line>
-                  <line x1="15" y1="6" x2="15" y2="6.01"></line>
-                  <line x1="9" y1="10" x2="9" y2="10.01"></line>
-                  <line x1="15" y1="10" x2="15" y2="10.01"></line>
-                </svg>
-              </div>
-              <div class="job-info">
-                <h3>Analista Junior TI</h3>
-                <p class="company">DataCorp · <span class="tag">Junior</span> <span class="tag">Presencial</span></p>
-              </div>
-              <div class="job-actions">
-                <button class="bookmark-btn selectable-btn" aria-label="Guardar empleo" title="Guardar">
-                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
-                  </svg>
-                </button>
-                <button class="btn-outline apply-btn selectable-btn" data-role="Analista Junior TI">Postular</button>
-              </div>
-            </article>
+          <div class="section-header-row">
+            <h2 class="section-title">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+              </svg>
+              Oportunidades para ti
+            </h2>
+            <span id="jobs-counter" class="counter-pill">4 vacantes</span>
           </div>
-          <p id="no-jobs-msg" class="empty-state hidden">No hay vacantes que coincidan con los filtros seleccionados.</p>
+
+          <div id="student-jobs-list" class="jobs-list"></div>
         </section>
 
         <!-- Columna Derecha: Recomendación IA y Capacítate -->
         <aside class="right-widgets">
           <div class="card">
             <div class="badge-turquoise">✨ Recomendación IA</div>
-            <p class="widget-subtitle">Oportunidades según tu perfil:</p>
-            <ul class="check-list">
-              <li>✓ Prácticas en TI</li>
-              <li>✓ Empleos junior</li>
-              <li>✓ Cursos sugeridos</li>
-            </ul>
+            <p class="widget-subtitle">Haz clic para filtrar según tu perfil:</p>
+            <div class="ai-quick-filters">
+              <button type="button" class="ai-chip" data-filter-preset="practicas">✓ Prácticas en TI</button>
+              <button type="button" class="ai-chip" data-filter-preset="junior">✓ Empleos junior</button>
+              <button type="button" class="ai-chip" data-filter-preset="all">↺ Ver todas las ofertas</button>
+            </div>
           </div>
 
           <div class="card">
             <div class="badge-turquoise">🎓 Capacítate</div>
-            <p class="widget-subtitle">Cursos recomendados</p>
-            <button class="btn-outline full-width selectable-btn action-modal-btn" data-title="Cursos Recomendados" data-desc="Ruta de aprendizaje inicial: HTML/CSS moderno, Git & GitHub, y Fundamentos de SQL.">
-              Ver cursos →
-            </button>
+            <p class="widget-subtitle">Cursos recomendados para mejorar tu perfil</p>
+            <button type="button" id="toggle-courses-btn" class="btn-outline full-width">Ver cursos →</button>
           </div>
         </aside>
+      </div>
+
+      <!-- Panel desplegable interactivo de Cursos Recomendados -->
+      <div id="courses-panel" class="card expandable-panel hidden">
+        <div class="panel-header">
+          <div>
+            <h3>🎓 Ruta de Capacitación Recomendada</h3>
+            <p class="widget-subtitle">Inscríbete en los cursos sugeridos para sumar puntos a tus postulaciones.</p>
+          </div>
+          <button type="button" id="close-courses-btn" class="btn-outline btn-sm">Ocultar cursos</button>
+        </div>
+        <div id="courses-grid" class="grid-3-cols"></div>
       </div>
     </section>
 
     <!-- =========================================================
-         INTERFAZ 2: PROFESIONALES CON EXPERIENCIA
+         VISTA 2: SEGMENTO PROFESIONALES CON EXPERIENCIA
     ========================================================== -->
-    <section id="interfaz-2" class="interface-view">
-      <header class="navbar">
-        <div class="brand">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="2" y="7" width="20" height="14" rx="2"></rect>
-            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
-          </svg>
-          <span>Conecta Empleo</span>
-        </div>
-        <nav class="nav-links">
-          <button class="nav-item selectable-btn active">Inicio</button>
-          <button class="nav-item selectable-btn">Empleos</button>
-          <button class="nav-item selectable-btn">Comparador</button>
-          <button class="nav-item selectable-btn">Mis postulaciones</button>
-        </nav>
-        <button class="profile-btn selectable-btn" aria-label="Perfil de usuario">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="8" r="4"></circle>
-            <path d="M4 20c1.8-4 14.2-4 16 0"></path>
-          </svg>
-        </button>
-      </header>
-
-      <!-- Hero Banner -->
+    <section id="view-profesionales" class="page-view">
       <div class="hero-banner">
         <div class="hero-text">
+          <span class="badge-turquoise">Segmento · Profesionales con experiencia</span>
           <h1>Impulsa tu carrera profesional</h1>
-          <p>Herramientas avanzadas de comparación salarial, seguimiento y alertas inteligentes.</p>
+          <p>Compara propuestas lado a lado, gestiona el avance de tus procesos y configura alertas inteligentes.</p>
         </div>
         <div class="hero-illustration" aria-hidden="true">
           <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -244,10 +275,8 @@
             </svg>
           </div>
           <h3>Comparar ofertas</h3>
-          <p>Evalúa salario, beneficios y modalidad</p>
-          <button class="btn-outline selectable-btn action-modal-btn" data-title="Comparador de Ofertas" data-desc="Compara hasta 3 propuestas laborales lado a lado: banda salarial neta, bonos, seguro médico y días remotos.">
-            Comparar →
-          </button>
+          <p>Evalúa salario, beneficios y modalidad en tiempo real</p>
+          <button type="button" class="btn-outline pro-tool-btn active" data-pro-panel="panel-comparador">Comparar →</button>
         </article>
 
         <article class="card center-card">
@@ -260,10 +289,8 @@
             </svg>
           </div>
           <h3>Mis postulaciones</h3>
-          <p>Revisa el estado de tus procesos</p>
-          <button class="btn-outline selectable-btn action-modal-btn" data-title="Estado de Postulaciones" data-desc="Tienes 2 procesos activos: Entrevista técnica programada (Líder TI) y Revisión de portafolio (Arquitecto Cloud).">
-            Ver estado →
-          </button>
+          <p>Revisa y actualiza el estado de tus procesos</p>
+          <button type="button" class="btn-outline pro-tool-btn" data-pro-panel="panel-postulaciones">Ver estado →</button>
         </article>
 
         <article class="card center-card">
@@ -279,65 +306,78 @@
             <input type="checkbox" id="job-alerts-toggle" checked />
             <span class="slider"></span>
           </label>
+          <form id="alerts-config-form" class="alerts-inline-form">
+            <input type="text" id="alert-keyword-input" value="Líder TI, Cloud, Senior" aria-label="Palabras clave de alerta" />
+            <select id="alert-freq-select" aria-label="Frecuencia de alerta">
+              <option value="diaria">Diaria</option>
+              <option value="semanal" selected>Semanal</option>
+            </select>
+            <button type="submit" class="btn-primary btn-sm">Guardar alerta</button>
+          </form>
         </article>
       </div>
 
-      <!-- Asistente IA Inferior -->
+      <!-- Panel dinámico de herramientas profesionales (Comparador / Postulaciones) -->
+      <div id="panel-comparador" class="card pro-dynamic-panel">
+        <div class="panel-header">
+          <div>
+            <h3>⚖️ Comparador Interactivo de Ofertas Senior</h3>
+            <p class="widget-subtitle">Selecciona las propuestas que deseas contrastar en la tabla comparativa.</p>
+          </div>
+          <div id="offer-selector-pills" class="pill-group"></div>
+        </div>
+        <div class="table-responsive">
+          <table class="compare-table">
+            <thead>
+              <tr id="compare-table-head"></tr>
+            </thead>
+            <tbody id="compare-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="panel-postulaciones" class="card pro-dynamic-panel hidden">
+        <div class="panel-header">
+          <div>
+            <h3>📋 Seguimiento de Mis Postulaciones</h3>
+            <p class="widget-subtitle">Aquí aparecen tus procesos activos y cualquier vacante a la que postules en la plataforma.</p>
+          </div>
+        </div>
+        <div id="pro-applications-list" class="jobs-list"></div>
+      </div>
+
+      <!-- Asistente IA Inferior con ofertas senior postulables -->
       <div class="card ai-banner">
-        <div class="ai-avatar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="8" width="18" height="12" rx="3"></rect>
-            <circle cx="9" cy="14" r="1.5" fill="currentColor"></circle>
-            <circle cx="15" cy="14" r="1.5" fill="currentColor"></circle>
-            <line x1="12" y1="4" x2="12" y2="8"></line>
-            <circle cx="12" cy="3" r="1"></circle>
-          </svg>
+        <div class="ai-header-row">
+          <div class="ai-avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="8" width="18" height="12" rx="3"></rect>
+              <circle cx="9" cy="14" r="1.5" fill="currentColor"></circle>
+              <circle cx="15" cy="14" r="1.5" fill="currentColor"></circle>
+              <line x1="12" y1="4" x2="12" y2="8"></line>
+              <circle cx="12" cy="3" r="1"></circle>
+            </svg>
+          </div>
+          <div class="ai-content">
+            <span class="badge-turquoise">Asistente IA</span>
+            <p>Te sugerimos estas ofertas según tu experiencia y preferencias:</p>
+          </div>
+          <button type="button" id="toggle-senior-offers-btn" class="btn-primary">Ver más →</button>
         </div>
-        <div class="ai-content">
-          <span class="badge-turquoise">Asistente IA</span>
-          <p>Te sugerimos estas ofertas según tu experiencia y preferencias:</p>
-        </div>
-        <ul class="ai-roles-list">
-          <li>• Líder de proyectos TI</li>
-          <li>• Analista de sistemas senior</li>
-        </ul>
-        <button class="btn-primary selectable-btn action-modal-btn" data-title="Sugerencias Senior IA" data-desc="Coincidencia del 94% con tu perfil: Líder de proyectos TI (Híbrido) y Analista de sistemas senior (Remoto).">
-          Ver más →
-        </button>
+
+        <div id="senior-offers-drawer" class="senior-offers-grid"></div>
       </div>
     </section>
 
     <!-- =========================================================
-         INTERFAZ 3: PERSONAS QUE DESEAN CAMBIAR DE SECTOR
+         VISTA 3: SEGMENTO PERSONAS QUE DESEAN CAMBIAR DE SECTOR
     ========================================================== -->
-    <section id="interfaz-3" class="interface-view">
-      <header class="navbar">
-        <div class="brand">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="2" y="7" width="20" height="14" rx="2"></rect>
-            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
-          </svg>
-          <span>Conecta Empleo</span>
-        </div>
-        <nav class="nav-links">
-          <button class="nav-item selectable-btn active">Inicio</button>
-          <button class="nav-item selectable-btn">Explorador</button>
-          <button class="nav-item selectable-btn">Reconversión</button>
-          <button class="nav-item selectable-btn">Mi perfil</button>
-        </nav>
-        <button class="profile-btn selectable-btn" aria-label="Perfil de usuario">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="8" r="4"></circle>
-            <path d="M4 20c1.8-4 14.2-4 16 0"></path>
-          </svg>
-        </button>
-      </header>
-
-      <!-- Hero Banner -->
+    <section id="view-reconversion" class="page-view">
       <div class="hero-banner">
         <div class="hero-text">
+          <span class="badge-turquoise">Segmento · Cambio de sector</span>
           <h1>Explora nuevas oportunidades de carrera</h1>
-          <p>Transforma tu experiencia previa en una ventaja competitiva para un nuevo sector.</p>
+          <p>Evalúa tus fortalezas actuales, descubre sectores compatibles y completa tu plan de reconversión.</p>
         </div>
         <div class="hero-illustration" aria-hidden="true">
           <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -348,25 +388,25 @@
         </div>
       </div>
 
-      <!-- Flujo de 3 pasos seleccionables -->
+      <!-- Flujo interactivo de 3 pasos -->
       <div class="steps-flow">
-        <button class="step-pill selectable-btn active" data-step="1">
+        <button type="button" class="step-pill active" data-step-target="step-panel-1">
           <span class="step-num">1</span>
           <span>Evalúa tus habilidades</span>
         </button>
         <span class="step-arrow" aria-hidden="true">→</span>
-        <button class="step-pill selectable-btn" data-step="2">
+        <button type="button" class="step-pill" data-step-target="step-panel-2">
           <span class="step-num">2</span>
           <span>Descubre sectores compatibles</span>
         </button>
         <span class="step-arrow" aria-hidden="true">→</span>
-        <button class="step-pill selectable-btn" data-step="3">
+        <button type="button" class="step-pill" data-step-target="step-panel-3">
           <span class="step-num">3</span>
           <span>Sigue tu plan de reconversión</span>
         </button>
       </div>
 
-      <!-- 3 Tarjetas de Reconversión -->
+      <!-- 3 Tarjetas resumen de Reconversión -->
       <div class="grid-3-cols">
         <article class="card center-card">
           <div class="feature-icon">
@@ -379,9 +419,7 @@
           </div>
           <h3>Evaluación de habilidades</h3>
           <p>Identifica tus fortalezas y áreas de mejora.</p>
-          <button class="btn-outline selectable-btn action-modal-btn" data-title="Evaluación de Habilidades Transferibles" data-desc="Test de 10 minutos para mapear tu liderazgo, comunicación y resolución de problemas hacia roles digitales.">
-            Iniciar evaluación →
-          </button>
+          <button type="button" class="btn-outline" data-step-target="step-panel-1">Iniciar evaluación →</button>
         </article>
 
         <article class="card">
@@ -395,14 +433,12 @@
             </div>
             <h3>Sectores recomendados (IA)</h3>
           </div>
-          <ul class="check-list">
-            <li>✓ Gestión de proyectos</li>
-            <li>✓ Análisis de datos</li>
-            <li>✓ Experiencia de usuario</li>
+          <ul id="recommended-sectors-summary" class="check-list">
+            <li>✓ Gestión de proyectos (92% afinidad)</li>
+            <li>✓ Análisis de datos (86% afinidad)</li>
+            <li>✓ Experiencia de usuario (81% afinidad)</li>
           </ul>
-          <button class="btn-outline full-width selectable-btn action-modal-btn" data-title="Oportunidades en Sectores Compatibles" data-desc="Explora vacantes abiertas en Gestión de Proyectos Ágiles, Analítica de Negocio y Diseño UX/UI.">
-            Ver oportunidades →
-          </button>
+          <button type="button" class="btn-outline full-width" data-step-target="step-panel-2">Ver oportunidades →</button>
         </article>
 
         <article class="card center-card">
@@ -414,31 +450,122 @@
           </div>
           <h3>Plan de reconversión</h3>
           <p>Cursos y certificaciones para tu nuevo sector.</p>
-          <button class="btn-outline selectable-btn action-modal-btn" data-title="Tu Plan de Reconversión (12 Semanas)" data-desc="Módulo 1: Fundamentos del nuevo sector · Módulo 2: Proyecto práctico guiado · Módulo 3: Preparación de entrevistas.">
-            Ver plan →
-          </button>
+          <button type="button" class="btn-outline" data-step-target="step-panel-3">Ver plan →</button>
         </article>
+      </div>
+
+      <!-- Workspace interactivo de los 3 pasos de Reconversión -->
+      <div id="step-panel-1" class="card reconversion-workspace">
+        <div class="panel-header">
+          <div>
+            <h3>Paso 1 · Autoevaluación de Habilidades Transferibles</h3>
+            <p class="widget-subtitle">Marca tus habilidades actuales y tu experiencia previa para recalcular los sectores más compatibles.</p>
+          </div>
+        </div>
+        <form id="skills-assessment-form" class="assessment-form">
+          <div class="skills-checkbox-grid">
+            <label class="skill-check-card">
+              <input type="checkbox" name="skill" value="liderazgo" checked />
+              <span>Coordinación de equipos y comunicación</span>
+            </label>
+            <label class="skill-check-card">
+              <input type="checkbox" name="skill" value="datos" checked />
+              <span>Manejo de hojas de cálculo y métricas</span>
+            </label>
+            <label class="skill-check-card">
+              <input type="checkbox" name="skill" value="empatia" checked />
+              <span>Atención al cliente y comprensión de necesidades</span>
+            </label>
+            <label class="skill-check-card">
+              <input type="checkbox" name="skill" value="procesos" />
+              <span>Optimización de procesos y cronogramas</span>
+            </label>
+            <label class="skill-check-card">
+              <input type="checkbox" name="skill" value="creatividad" />
+              <span>Diseño visual, prototipado o redacción</span>
+            </label>
+            <label class="skill-check-card">
+              <input type="checkbox" name="skill" value="resolucion" checked />
+              <span>Análisis lógico y resolución de problemas</span>
+            </label>
+          </div>
+          <div class="assessment-footer">
+            <button type="submit" class="btn-primary">Calcular compatibilidad IA y ver sectores →</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="step-panel-2" class="card reconversion-workspace hidden">
+        <div class="panel-header">
+          <div>
+            <h3>Paso 2 · Sectores Compatibles y Oportunidades de Transición</h3>
+            <p class="widget-subtitle">Vacantes abiertas que valoran perfiles provenientes de otras industrias.</p>
+          </div>
+          <div class="pill-group" id="sector-filter-pills">
+            <button type="button" class="sector-pill active" data-sector="all">Todos</button>
+            <button type="button" class="sector-pill" data-sector="proyectos">Gestión de proyectos</button>
+            <button type="button" class="sector-pill" data-sector="datos">Análisis de datos</button>
+            <button type="button" class="sector-pill" data-sector="ux">Experiencia de usuario</button>
+          </div>
+        </div>
+        <div id="reconversion-jobs-list" class="jobs-list"></div>
+      </div>
+
+      <div id="step-panel-3" class="card reconversion-workspace hidden">
+        <div class="panel-header">
+          <div>
+            <h3>Paso 3 · Tu Plan de Reconversión (12 Semanas)</h3>
+            <p class="widget-subtitle">Marca cada hito completado para registrar tu avance hacia tu nuevo sector.</p>
+          </div>
+          <div class="progress-box">
+            <span id="plan-progress-label">Progreso: 33%</span>
+            <div class="progress-track">
+              <div id="plan-progress-bar" class="progress-fill" style="width: 33%;"></div>
+            </div>
+          </div>
+        </div>
+        <div id="reconversion-roadmap-list" class="roadmap-list"></div>
       </div>
     </section>
 
   </main>
 
-  <!-- Modal ligero para feedback al hacer clic en botones de acción -->
-  <div id="info-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="modal-title">Detalle</h3>
-        <button id="close-modal-btn" class="close-btn" aria-label="Cerrar ventana">✕</button>
+  <!-- PANEL LATERAL: MI PERFIL (SINCRONIZADO EN TODA LA PLATAFORMA) -->
+  <aside id="profile-drawer-backdrop" class="drawer-backdrop hidden" aria-hidden="true">
+    <div class="profile-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-header">
+        <h2 id="drawer-title">Mi Perfil Profesional</h2>
+        <button type="button" id="close-profile-btn" class="close-btn" aria-label="Cerrar panel de perfil">✕</button>
       </div>
-      <p id="modal-body"></p>
-      <div class="modal-footer">
-        <button id="confirm-modal-btn" class="btn-primary">Entendido</button>
+
+      <form id="profile-edit-form" class="profile-form">
+        <label>
+          <span>Nombre completo</span>
+          <input type="text" id="profile-name-input" value="Camila Mendoza" required />
+        </label>
+        <label>
+          <span>Titular profesional</span>
+          <input type="text" id="profile-role-input" value="Desarrolladora Web & Analista Digital" required />
+        </label>
+        <button type="submit" class="btn-primary btn-sm">Actualizar perfil</button>
+      </form>
+
+      <div class="drawer-section">
+        <h3>Postulaciones enviadas (<span id="drawer-apps-count">0</span>)</h3>
+        <ul id="drawer-apps-list" class="drawer-list"></ul>
+      </div>
+
+      <div class="drawer-section">
+        <h3>Vacantes guardadas (<span id="drawer-saved-count">0</span>)</h3>
+        <ul id="drawer-saved-list" class="drawer-list"></ul>
+      </div>
+
+      <div class="drawer-section">
+        <h3>Cursos inscritos (<span id="drawer-courses-count">0</span>)</h3>
+        <ul id="drawer-courses-list" class="drawer-list"></ul>
       </div>
     </div>
-  </div>
-
-  <!-- Notificación flotante (Toast) -->
-  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </aside>
 
   <script src="script.js"></script>
 </body>
