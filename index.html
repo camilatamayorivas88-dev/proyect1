@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Empleo - Prototipo UX Interactivo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Barra superior para cambiar entre las 3 interfaces del boceto -->
+  <div class="segment-switcher" role="tablist" aria-label="Selector de segmento de usuario">
+    <button class="segment-btn active" data-target="interfaz-1" role="tab" aria-selected="true">
+      Interfaz 1 – Estudiantes y recién egresados
+    </button>
+    <button class="segment-btn" data-target="interfaz-2" role="tab" aria-selected="false">
+      Interfaz 2 – Profesionales con experiencia
+    </button>
+    <button class="segment-btn" data-target="interfaz-3" role="tab" aria-selected="false">
+      Interfaz 3 – Cambio de sector
+    </button>
+  </div>
+
+  <!-- Contenedor principal de la aplicación -->
+  <main class="app-shell">
+
+    <!-- =========================================================
+         INTERFAZ 1: ESTUDIANTES Y RECIÉN EGRESADOS
+    ========================================================== -->
+    <section id="interfaz-1" class="interface-view active">
+      <header class="navbar">
+        <div class="brand">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+          </svg>
+          <span>Conecta Empleo</span>
+        </div>
+        <nav class="nav-links">
+          <button class="nav-item selectable-btn active">Inicio</button>
+          <button class="nav-item selectable-btn">Empleos</button>
+          <button class="nav-item selectable-btn">Capacitación</button>
+          <button class="nav-item selectable-btn">Mi perfil</button>
+        </nav>
+        <button class="profile-btn selectable-btn" aria-label="Perfil de usuario">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 20c1.8-4 14.2-4 16 0"></path>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Hero Banner -->
+      <div class="hero-banner">
+        <div class="hero-text">
+          <h1>¡Encuentra tu primera oportunidad laboral!</h1>
+          <p>Prácticas preprofesionales y empleos junior diseñados para impulsar tu inicio.</p>
+        </div>
+        <div class="hero-illustration" aria-hidden="true">
+          <svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="60" cy="26" r="14" fill="#F1F5F9"></circle>
+            <path d="M42 52c3-10 33-10 36 0"></path>
+            <rect x="34" y="50" width="52" height="30" rx="4" fill="#FFFFFF"></rect>
+            <circle cx="60" cy="65" r="3" fill="currentColor"></circle>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Buscador -->
+      <div class="search-bar">
+        <div class="search-input-wrap">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="job-search-input" placeholder="Buscar prácticas o empleos junior..." />
+        </div>
+        <button id="job-search-btn" class="btn-primary selectable-btn">Buscar</button>
+      </div>
+
+      <!-- Grid principal de 3 columnas -->
+      <div class="grid-interfaz-1">
+        <!-- Columna Izquierda: Filtros -->
+        <aside class="card filters-card">
+          <div class="card-header-turquoise">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+            </svg>
+            <h2>Filtros</h2>
+          </div>
+          <div class="filter-list">
+            <label class="filter-option">
+              <input type="checkbox" class="job-filter" value="practicas" />
+              <span>Prácticas</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" class="job-filter" value="junior" />
+              <span>Junior</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" class="job-filter" value="remoto" />
+              <span>Remoto</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" class="job-filter" value="presencial" />
+              <span>Presencial</span>
+            </label>
+          </div>
+        </aside>
+
+        <!-- Columna Central: Oportunidades para ti -->
+        <section class="opportunities-col">
+          <h2 class="section-title">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+              <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+            </svg>
+            Oportunidades para ti
+          </h2>
+
+          <div id="jobs-container" class="jobs-list">
+            <article class="job-card" data-tags="practicas remoto" data-title="practicante de desarrollo web techsoft">
+              <div class="job-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                  <line x1="9" y1="6" x2="9" y2="6.01"></line>
+                  <line x1="15" y1="6" x2="15" y2="6.01"></line>
+                  <line x1="9" y1="10" x2="9" y2="10.01"></line>
+                  <line x1="15" y1="10" x2="15" y2="10.01"></line>
+                </svg>
+              </div>
+              <div class="job-info">
+                <h3>Practicante de Desarrollo Web</h3>
+                <p class="company">TechSoft · <span class="tag">Prácticas</span> <span class="tag">Remoto</span></p>
+              </div>
+              <div class="job-actions">
+                <button class="bookmark-btn selectable-btn" aria-label="Guardar empleo" title="Guardar">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </button>
+                <button class="btn-outline apply-btn selectable-btn" data-role="Practicante de Desarrollo Web">Postular</button>
+              </div>
+            </article>
+
+            <article class="job-card" data-tags="junior presencial" data-title="analista junior ti datacorp">
+              <div class="job-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                  <line x1="9" y1="6" x2="9" y2="6.01"></line>
+                  <line x1="15" y1="6" x2="15" y2="6.01"></line>
+                  <line x1="9" y1="10" x2="9" y2="10.01"></line>
+                  <line x1="15" y1="10" x2="15" y2="10.01"></line>
+                </svg>
+              </div>
+              <div class="job-info">
+                <h3>Analista Junior TI</h3>
+                <p class="company">DataCorp · <span class="tag">Junior</span> <span class="tag">Presencial</span></p>
+              </div>
+              <div class="job-actions">
+                <button class="bookmark-btn selectable-btn" aria-label="Guardar empleo" title="Guardar">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </button>
+                <button class="btn-outline apply-btn selectable-btn" data-role="Analista Junior TI">Postular</button>
+              </div>
+            </article>
+          </div>
+          <p id="no-jobs-msg" class="empty-state hidden">No hay vacantes que coincidan con los filtros seleccionados.</p>
+        </section>
+
+        <!-- Columna Derecha: Recomendación IA y Capacítate -->
+        <aside class="right-widgets">
+          <div class="card">
+            <div class="badge-turquoise">✨ Recomendación IA</div>
+            <p class="widget-subtitle">Oportunidades según tu perfil:</p>
+            <ul class="check-list">
+              <li>✓ Prácticas en TI</li>
+              <li>✓ Empleos junior</li>
+              <li>✓ Cursos sugeridos</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="badge-turquoise">🎓 Capacítate</div>
+            <p class="widget-subtitle">Cursos recomendados</p>
+            <button class="btn-outline full-width selectable-btn action-modal-btn" data-title="Cursos Recomendados" data-desc="Ruta de aprendizaje inicial: HTML/CSS moderno, Git & GitHub, y Fundamentos de SQL.">
+              Ver cursos →
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         INTERFAZ 2: PROFESIONALES CON EXPERIENCIA
+    ========================================================== -->
+    <section id="interfaz-2" class="interface-view">
+      <header class="navbar">
+        <div class="brand">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+          </svg>
+          <span>Conecta Empleo</span>
+        </div>
+        <nav class="nav-links">
+          <button class="nav-item selectable-btn active">Inicio</button>
+          <button class="nav-item selectable-btn">Empleos</button>
+          <button class="nav-item selectable-btn">Comparador</button>
+          <button class="nav-item selectable-btn">Mis postulaciones</button>
+        </nav>
+        <button class="profile-btn selectable-btn" aria-label="Perfil de usuario">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 20c1.8-4 14.2-4 16 0"></path>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Hero Banner -->
+      <div class="hero-banner">
+        <div class="hero-text">
+          <h1>Impulsa tu carrera profesional</h1>
+          <p>Herramientas avanzadas de comparación salarial, seguimiento y alertas inteligentes.</p>
+        </div>
+        <div class="hero-illustration" aria-hidden="true">
+          <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="25" y="48" width="14" height="22" rx="2" fill="#F1F5F9"></rect>
+            <rect x="48" y="36" width="14" height="34" rx="2" fill="#FFFFFF"></rect>
+            <rect x="71" y="20" width="14" height="50" rx="2" fill="#F1F5F9"></rect>
+            <path d="M22 42 L50 26 L78 12 M68 12 L78 12 L78 22"></path>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 3 Tarjetas de herramientas -->
+      <div class="grid-3-cols">
+        <article class="card center-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3v18M3 7h18M6 7l-3 7h6l-3-7zm12 0l-3 7h6l-3-7z"></path>
+            </svg>
+          </div>
+          <h3>Comparar ofertas</h3>
+          <p>Evalúa salario, beneficios y modalidad</p>
+          <button class="btn-outline selectable-btn action-modal-btn" data-title="Comparador de Ofertas" data-desc="Compara hasta 3 propuestas laborales lado a lado: banda salarial neta, bonos, seguro médico y días remotos.">
+            Comparar →
+          </button>
+        </article>
+
+        <article class="card center-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+              <line x1="8" y1="8" x2="16" y2="8"></line>
+              <line x1="8" y1="12" x2="16" y2="12"></line>
+              <line x1="8" y1="16" x2="12" y2="16"></line>
+            </svg>
+          </div>
+          <h3>Mis postulaciones</h3>
+          <p>Revisa el estado de tus procesos</p>
+          <button class="btn-outline selectable-btn action-modal-btn" data-title="Estado de Postulaciones" data-desc="Tienes 2 procesos activos: Entrevista técnica programada (Líder TI) y Revisión de portafolio (Arquitecto Cloud).">
+            Ver estado →
+          </button>
+        </article>
+
+        <article class="card center-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </div>
+          <h3>Alertas de empleo</h3>
+          <p>Recibe nuevas oportunidades según tu perfil</p>
+          <label class="toggle-switch" aria-label="Activar o desactivar alertas de empleo">
+            <input type="checkbox" id="job-alerts-toggle" checked />
+            <span class="slider"></span>
+          </label>
+        </article>
+      </div>
+
+      <!-- Asistente IA Inferior -->
+      <div class="card ai-banner">
+        <div class="ai-avatar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="8" width="18" height="12" rx="3"></rect>
+            <circle cx="9" cy="14" r="1.5" fill="currentColor"></circle>
+            <circle cx="15" cy="14" r="1.5" fill="currentColor"></circle>
+            <line x1="12" y1="4" x2="12" y2="8"></line>
+            <circle cx="12" cy="3" r="1"></circle>
+          </svg>
+        </div>
+        <div class="ai-content">
+          <span class="badge-turquoise">Asistente IA</span>
+          <p>Te sugerimos estas ofertas según tu experiencia y preferencias:</p>
+        </div>
+        <ul class="ai-roles-list">
+          <li>• Líder de proyectos TI</li>
+          <li>• Analista de sistemas senior</li>
+        </ul>
+        <button class="btn-primary selectable-btn action-modal-btn" data-title="Sugerencias Senior IA" data-desc="Coincidencia del 94% con tu perfil: Líder de proyectos TI (Híbrido) y Analista de sistemas senior (Remoto).">
+          Ver más →
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         INTERFAZ 3: PERSONAS QUE DESEAN CAMBIAR DE SECTOR
+    ========================================================== -->
+    <section id="interfaz-3" class="interface-view">
+      <header class="navbar">
+        <div class="brand">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+          </svg>
+          <span>Conecta Empleo</span>
+        </div>
+        <nav class="nav-links">
+          <button class="nav-item selectable-btn active">Inicio</button>
+          <button class="nav-item selectable-btn">Explorador</button>
+          <button class="nav-item selectable-btn">Reconversión</button>
+          <button class="nav-item selectable-btn">Mi perfil</button>
+        </nav>
+        <button class="profile-btn selectable-btn" aria-label="Perfil de usuario">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 20c1.8-4 14.2-4 16 0"></path>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Hero Banner -->
+      <div class="hero-banner">
+        <div class="hero-text">
+          <h1>Explora nuevas oportunidades de carrera</h1>
+          <p>Transforma tu experiencia previa en una ventaja competitiva para un nuevo sector.</p>
+        </div>
+        <div class="hero-illustration" aria-hidden="true">
+          <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="60" y1="12" x2="60" y2="72"></line>
+            <polygon points="35,20 75,20 83,27 75,34 35,34" fill="#FFFFFF"></polygon>
+            <polygon points="85,40 45,40 37,47 45,54 85,54" fill="#F1F5F9"></polygon>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Flujo de 3 pasos seleccionables -->
+      <div class="steps-flow">
+        <button class="step-pill selectable-btn active" data-step="1">
+          <span class="step-num">1</span>
+          <span>Evalúa tus habilidades</span>
+        </button>
+        <span class="step-arrow" aria-hidden="true">→</span>
+        <button class="step-pill selectable-btn" data-step="2">
+          <span class="step-num">2</span>
+          <span>Descubre sectores compatibles</span>
+        </button>
+        <span class="step-arrow" aria-hidden="true">→</span>
+        <button class="step-pill selectable-btn" data-step="3">
+          <span class="step-num">3</span>
+          <span>Sigue tu plan de reconversión</span>
+        </button>
+      </div>
+
+      <!-- 3 Tarjetas de Reconversión -->
+      <div class="grid-3-cols">
+        <article class="card center-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+              <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+              <line x1="9" y1="12" x2="15" y2="12"></line>
+              <line x1="9" y1="16" x2="13" y2="16"></line>
+            </svg>
+          </div>
+          <h3>Evaluación de habilidades</h3>
+          <p>Identifica tus fortalezas y áreas de mejora.</p>
+          <button class="btn-outline selectable-btn action-modal-btn" data-title="Evaluación de Habilidades Transferibles" data-desc="Test de 10 minutos para mapear tu liderazgo, comunicación y resolución de problemas hacia roles digitales.">
+            Iniciar evaluación →
+          </button>
+        </article>
+
+        <article class="card">
+          <div class="card-top-row">
+            <div class="feature-icon small">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"></circle>
+                <circle cx="12" cy="12" r="5"></circle>
+                <circle cx="12" cy="12" r="1"></circle>
+              </svg>
+            </div>
+            <h3>Sectores recomendados (IA)</h3>
+          </div>
+          <ul class="check-list">
+            <li>✓ Gestión de proyectos</li>
+            <li>✓ Análisis de datos</li>
+            <li>✓ Experiencia de usuario</li>
+          </ul>
+          <button class="btn-outline full-width selectable-btn action-modal-btn" data-title="Oportunidades en Sectores Compatibles" data-desc="Explora vacantes abiertas en Gestión de Proyectos Ágiles, Analítica de Negocio y Diseño UX/UI.">
+            Ver oportunidades →
+          </button>
+        </article>
+
+        <article class="card center-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            </svg>
+          </div>
+          <h3>Plan de reconversión</h3>
+          <p>Cursos y certificaciones para tu nuevo sector.</p>
+          <button class="btn-outline selectable-btn action-modal-btn" data-title="Tu Plan de Reconversión (12 Semanas)" data-desc="Módulo 1: Fundamentos del nuevo sector · Módulo 2: Proyecto práctico guiado · Módulo 3: Preparación de entrevistas.">
+            Ver plan →
+          </button>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal ligero para feedback al hacer clic en botones de acción -->
+  <div id="info-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">Detalle</h3>
+        <button id="close-modal-btn" class="close-btn" aria-label="Cerrar ventana">✕</button>
+      </div>
+      <p id="modal-body"></p>
+      <div class="modal-footer">
+        <button id="confirm-modal-btn" class="btn-primary">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificación flotante (Toast) -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
